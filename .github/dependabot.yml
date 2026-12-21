@@ -1,0 +1,37 @@
+# Monthly grouped dependency updates, to keep Vercel builds down.
+# One PR a month for all minor and patch updates, one for majors (review those
+# before merging). Security fixes still arrive as soon as GitHub publishes an
+# advisory, grouped into one PR (needs Dependabot security updates switched on
+# in Settings, Advanced Security). Dependabot branches do not get Vercel preview
+# builds (see git.deploymentEnabled in vercel.json): CI checks them instead.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "06:00"
+      timezone: "Europe/London"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
+    labels:
+      - "dependencies"
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      majors:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
